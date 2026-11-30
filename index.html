@@ -159,7 +159,7 @@
       <a href="#our-craft-section" class="mobile-nav-link" style="font-size: 1rem; font-weight: 600;">Our Story &amp;
         Kitchen Craft</a>
       <a href="#daily-menu-section" class="mobile-nav-link" style="font-size: 1rem; font-weight: 600;">Daily Kitchen
-        Menu (77 Dishes)</a>
+        Menu (100 Dishes)</a>
       <a href="#popular-dishes-section" class="mobile-nav-link" style="font-size: 1rem; font-weight: 600;">Popular
         Regular Favorites</a>
       <a href="#gallery-section" class="mobile-nav-link" style="font-size: 1rem; font-weight: 600;">Restaurant
@@ -208,9 +208,9 @@
             <p class="feature-banner-desc">Our signature cast-iron ghee roast with spiced potato mash, paired with
               piping hot brass davara filter coffee.</p>
             <div class="feature-banner-meta">
-              <span class="feature-price">₹100</span>
+              <span class="feature-price">₹110</span>
               <button type="button" class="btn-feature-combo"
-                onclick="window.cartApp.addItem('masala-dosa', 1); window.cartApp.addItem('filter-coffee', 1);"
+                onclick="window.cartApp.addItem('masala-dosa', 1); window.cartApp.addItem('coffee', 1);"
                 aria-label="Add house combo to cart">
                 <span>+ Add House Combo</span>
               </button>
@@ -219,7 +219,7 @@
 
           <!-- Clear Navigation Link -->
           <div>
-            <a href="#daily-menu-section" class="hero-menu-cta">Browse Daily Menu (77 Dishes) &darr;</a>
+            <a href="#daily-menu-section" class="hero-menu-cta">Browse Daily Menu (100 Dishes) &darr;</a>
           </div>
         </div>
 
@@ -231,7 +231,7 @@
           </div>
           <p class="hero-editorial-caption">
             Crispy Ghee Masala Dosa &mdash; roasted on seasoned cast-iron with spiced potato filling, fresh coastal
-            coconut chutney &amp; slow-simmered drumstick sambar. ₹75
+            coconut chutney &amp; slow-simmered drumstick sambar. ₹85
           </p>
         </div>
       </div>
@@ -256,7 +256,7 @@
         </div>
         <div class="shift-banner-col">
           <div class="shift-title">Evening Chaats &amp; Bajji</div>
-          <div class="shif t-hours">4:00 PM &ndash; 7:30 PM</div>
+          <div class="shift-hours">4:00 PM &ndash; 7:30 PM</div>
           <p class="shift-desc">Hot mirchi bajji, pani puri, sev puri, samosa chaat &amp; fresh brass davara filter
             coffee.</p>
         </div>
@@ -338,18 +338,13 @@
         <nav class="menu-explorer-controls" aria-label="Menu category filters">
           <div class="menu-controls-flex">
             <div class="menu-category-tabs-row" role="tablist">
-              <button type="button" class="menu-tab-btn active" data-category="all" role="tab">All Items (77)</button>
-              <button type="button" class="menu-tab-btn" data-category="hot-beverages" role="tab">Hot Beverages</button>
-              <button type="button" class="menu-tab-btn" data-category="sweet-items" role="tab">Sweet Items</button>
-              <button type="button" class="menu-tab-btn" data-category="tiffins" role="tab">Tiffins</button>
-              <button type="button" class="menu-tab-btn" data-category="meals-rice" role="tab">Meals &amp; Rice</button>
+              <button type="button" class="menu-tab-btn active" data-category="all" role="tab">All Items (100)</button>
               <button type="button" class="menu-tab-btn" data-category="dosa" role="tab">Dosa</button>
-              <button type="button" class="menu-tab-btn" data-category="bajji-items" role="tab">Bajji Items</button>
-              <button type="button" class="menu-tab-btn" data-category="soup" role="tab">Soup</button>
-              <button type="button" class="menu-tab-btn" data-category="roti-items" role="tab">Roti Items</button>
-              <button type="button" class="menu-tab-btn" data-category="north-meals" role="tab">North Meals</button>
-              <button type="button" class="menu-tab-btn" data-category="chats" role="tab">Chats</button>
-              <button type="button" class="menu-tab-btn" data-category="extra" role="tab">Extra</button>
+              <button type="button" class="menu-tab-btn" data-category="tiffins" role="tab">Tiffins</button>
+              <button type="button" class="menu-tab-btn" data-category="roti-items" role="tab">Roti Items &amp; Breads</button>
+              <button type="button" class="menu-tab-btn" data-category="meals-rice" role="tab">Meals &amp; Rice</button>
+              <button type="button" class="menu-tab-btn" data-category="chats" role="tab">Chats &amp; Bajji</button>
+              <button type="button" class="menu-tab-btn" data-category="soup-sweets-beverages" role="tab">Soup, Sweets &amp; Beverages</button>
             </div>
 
             <div class="menu-search-box">
@@ -359,6 +354,17 @@
             </div>
           </div>
         </nav>
+
+        <!-- Delivery Information Banner -->
+        <div class="menu-delivery-policy-banner">
+          <div class="menu-delivery-banner-inner">
+            <div class="menu-delivery-icon-box">🛵</div>
+            <div class="menu-delivery-text">
+              <span class="menu-delivery-highlight"><strong>₹25 delivery charge</strong> on orders up to ₹1,000.</span>
+              <span class="menu-delivery-highlight free-tag"><strong>FREE delivery</strong> on orders above ₹1,000.</span>
+            </div>
+          </div>
+        </div>
 
         <!-- Dynamic Menu Content Container (Populated by app.js with all 77 items) -->
         <div id="menuSectionsContainer">
@@ -380,7 +386,7 @@
               evening shifts.</p>
           </div>
           <div>
-            <a href="#daily-menu-section" class="btn-secondary-outline">Browse All 77 Dishes &rarr;</a>
+            <a href="#daily-menu-section" class="btn-secondary-outline">Browse All 100 Dishes &rarr;</a>
           </div>
         </div>
 
@@ -394,7 +400,7 @@
             <div class="popular-hero-content">
               <div class="popular-dish-title-row">
                 <h3 class="popular-dish-title">Crispy Ghee Masala Dosa</h3>
-                <span class="popular-dish-price">₹75</span>
+                <span class="popular-dish-price">₹85</span>
               </div>
               <p class="popular-dish-desc">Crispy golden rice crêpe roasted in pure dairy ghee, folded over fragrant
                 seasoned potato mash, accompanied by hot Karnataka drumstick sambar and fresh coconut chutney.</p>
@@ -409,19 +415,19 @@
           <!-- Right Stacked Arrangement -->
           <div class="popular-stacked-list">
             <!-- Item 1: Idli Vada Combo -->
-            <article class="popular-stacked-row" data-item-id="idli-vada-combo" tabindex="0" role="button" aria-label="View details for Idli Vada Combo">
+            <article class="popular-stacked-row" data-item-id="single-idli-vada" tabindex="0" role="button" aria-label="View details for Single Idli Vada">
               <div class="stacked-row-thumb">
                 <img src="https://images.unsplash.com/photo-1589301760014-d929f3979dbc?auto=format&fit=crop&w=300&q=85"
                   alt="Steamed Idli and Crispy Medu Vada Combo" loading="lazy">
               </div>
               <div class="stacked-row-info">
-                <h3 class="stacked-row-name">Idli Vada Combo</h3>
+                <h3 class="stacked-row-name">Single Idli Vada</h3>
                 <p class="stacked-row-desc">One fluffy steamed thatte idli paired with one crispy, peppercorn-spiked
                   medu vada. Piping hot with sambar &amp; fresh chutney.</p>
               </div>
               <div class="stacked-row-action">
-                <span class="stacked-row-price">₹65</span>
-                <button type="button" class="btn-inline-add" onclick="event.stopPropagation(); window.cartApp.addItem('idli-vada-combo', 1)">+
+                <span class="stacked-row-price">₹70</span>
+                <button type="button" class="btn-inline-add" onclick="event.stopPropagation(); window.cartApp.addItem('single-idli-vada', 1)">+
                   Add</button>
               </div>
             </article>
@@ -438,26 +444,26 @@
                   curd, papad, pickle &amp; sweet. (12 PM – 3:30 PM).</p>
               </div>
               <div class="stacked-row-action">
-                <span class="stacked-row-price">₹110</span>
+                <span class="stacked-row-price">₹120</span>
                 <button type="button" class="btn-inline-add" onclick="event.stopPropagation(); window.cartApp.addItem('south-indian-meals', 1)">+
                   Add</button>
               </div>
             </article>
 
-            <!-- Item 3: Special Filter Coffee -->
-            <article class="popular-stacked-row" data-item-id="filter-coffee" tabindex="0" role="button" aria-label="View details for Special Filter Coffee">
+            <!-- Item 3: Coffee -->
+            <article class="popular-stacked-row" data-item-id="coffee" tabindex="0" role="button" aria-label="View details for Coffee">
               <div class="stacked-row-thumb">
                 <img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=300&q=85"
                   alt="Traditional Brass Davara Filter Coffee" loading="lazy">
               </div>
               <div class="stacked-row-info">
-                <h3 class="stacked-row-name">Special Filter Coffee</h3>
+                <h3 class="stacked-row-name">Coffee</h3>
                 <p class="stacked-row-desc">Slow-dripped chicory-peaberry decoction blended with frothy boiled whole
                   milk in traditional brass davara tumblers.</p>
               </div>
               <div class="stacked-row-action">
                 <span class="stacked-row-price">₹25</span>
-                <button type="button" class="btn-inline-add" onclick="event.stopPropagation(); window.cartApp.addItem('filter-coffee', 1)">+
+                <button type="button" class="btn-inline-add" onclick="event.stopPropagation(); window.cartApp.addItem('coffee', 1)">+
                   Add</button>
               </div>
             </article>
@@ -588,18 +594,24 @@
     <section class="section-location-practical" id="location-hours-section">
       <div class="container location-practical-grid">
         <div class="practical-details-col">
-          <span class="heritage-kicker">Visit Ashirvad Veg</span>
+          <span class="heritage-kicker">Visit Ashirwad Veg</span>
           <h2 class="practical-heading">Outer Ring Road, Marathahalli</h2>
           <p class="practical-intro">
-            Conveniently situated on the ground floor opposite the landmark Kala Mandir silk showroom on Marathahalli
-            service road. Welcoming dining hall for family meals and an express counter for quick takeaway parcels.
+            Conveniently situated on the ground floor on the Marathahalli Outer Ring Road service road, right opposite the landmark Kala Mandir silk showroom. Welcoming dining hall for family meals and an express counter for quick takeaway parcels.
           </p>
 
           <div class="practical-info-table">
             <div class="practical-info-row">
+              <span class="practical-row-label">Restaurant</span>
+              <div class="practical-row-val">
+                <strong>Ashirwad Veg</strong> (Pure Vegetarian South Indian Kitchen)
+              </div>
+            </div>
+
+            <div class="practical-info-row">
               <span class="practical-row-label">Postal Address</span>
               <div class="practical-row-val">
-                No. 3/76, Ground Floor, Outer Ring Road, Opp. Kala Mandir, Marathahalli, Bengaluru &ndash; 560037
+                No. 3/76, Ground Floor, Outer Ring Road, Opp. Kala Mandir, Marathahalli, Bangalore &ndash; 560037, Karnataka, India
               </div>
             </div>
 
@@ -618,21 +630,42 @@
             </div>
           </div>
 
-          <div>
-            <a href="https://maps.google.com/?q=Ashirvad+Veg+Marathahalli+Bangalore" target="_blank" rel="noopener"
-              class="btn-directions-link">
-              <span>Open in Google Maps Directions &rarr;</span>
+          <div class="practical-actions-row">
+            <a href="https://www.google.com/maps/dir/?api=1&destination=Ashirvad+Veg+No+3+76+Outer+Ring+Road+Opp+Kala+Mandir+Marathahalli+Bangalore+560037" target="_blank" rel="noopener"
+              class="btn-directions-link" aria-label="Get Directions to Ashirwad Veg on Google Maps">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 11 22 2 13 21 11 13 3 11"></polygon></svg>
+              <span>Get Directions &rarr;</span>
+            </a>
+            <a href="tel:8971583654" class="btn-call-link">
+              <span>Call: 8971583654</span>
             </a>
           </div>
         </div>
 
-        <!-- Embedded Interactive Google Map -->
+        <!-- Embedded Interactive Google Map with Exact Location Pin -->
         <div class="location-map-frame">
+          <div class="map-location-badge-header">
+            <span class="map-pin-badge-icon">📍</span>
+            <div>
+              <strong class="map-badge-name">Ashirwad Veg</strong>
+              <span class="map-badge-addr">Opp. Kala Mandir, Outer Ring Rd, Marathahalli, Bangalore</span>
+            </div>
+          </div>
           <iframe
-            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3888.375503889073!2d77.69768657507604!3d12.951079387362364!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bae13ad4c89d81d%3A0xe543c1626fdf21f4!2sKalamandir%2C%20Marathahalli!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin!4v1700000000000"
+            src="https://maps.google.com/maps?q=Ashirvad%20Veg%2C%20No.%203%2F76%2C%20Outer%20Ring%20Road%2C%20Opp.%20Kala%20Mandir%2C%20Marathahalli%2C%20Bangalore%20560037&t=&z=16&ie=UTF8&iwloc=B&output=embed"
             allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
-            title="Ashirvad Veg Location Map opposite Kala Mandir Marathahalli">
+            title="Google Map Location Pin for Ashirwad Veg, Marathahalli, Bangalore">
           </iframe>
+          <div class="map-footer-card">
+            <div class="map-footer-info">
+              <span class="map-footer-pin-icon">📍</span>
+              <span class="map-footer-text">No. 3/76, Ground Floor, Outer Ring Rd, Opp. Kala Mandir, Marathahalli &ndash; 560037</span>
+            </div>
+            <a href="https://www.google.com/maps/dir/?api=1&destination=Ashirvad+Veg+No+3+76+Outer+Ring+Road+Opp+Kala+Mandir+Marathahalli+Bangalore+560037" target="_blank" rel="noopener" class="map-get-directions-btn" aria-label="Get Google Maps navigation directions to Ashirwad Veg">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 11 22 2 13 21 11 13 3 11"></polygon></svg>
+              <span>Get Directions</span>
+            </a>
+          </div>
         </div>
       </div>
     </section>
@@ -670,7 +703,7 @@
           <div class="footer-links-list">
             <a href="index.html" class="footer-link">Home</a>
             <a href="#our-craft-section" class="footer-link">Our Story &amp; Craft</a>
-            <a href="#daily-menu-section" class="footer-link">Daily Menu (77 Dishes)</a>
+            <a href="#daily-menu-section" class="footer-link">Daily Menu (100 Dishes)</a>
             <a href="#popular-dishes-section" class="footer-link">Popular Favorites</a>
             <a href="#gallery-section" class="footer-link">Restaurant Gallery</a>
             <a href="#location-hours-section" class="footer-link">Directions &amp; Location</a>
@@ -685,7 +718,7 @@
             <a href="menu.html?category=dosa" class="footer-link">Ghee Roast Dosas</a>
             <a href="menu.html?category=tiffins" class="footer-link">Breakfast Idlis &amp; Vada</a>
             <a href="menu.html?category=meals-rice" class="footer-link">South Indian Meals</a>
-            <a href="menu.html?category=hot-beverages" class="footer-link">Degree Filter Coffee</a>
+            <a href="menu.html?category=soup-sweets-beverages" class="footer-link">Degree Filter Coffee &amp; Beverages</a>
             <a href="menu.html?category=chats" class="footer-link">Evening Chaats &amp; Bajji</a>
           </div>
         </div>

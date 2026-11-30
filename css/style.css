@@ -43,29 +43,29 @@
   --color-veg-indicator: #0F823B;
 
   /* Typography */
-  --font-serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --font-serif: 'Cormorant Garamond', Garamond, 'Playfair Display', Georgia, serif;
   --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 
-  /* Cohesive Soft-Edged Border Radius System */
-  --radius-btn: 7px;           /* Buttons, CTAs, action triggers (6px–9px) */
-  --radius-input: 7px;         /* Form inputs, textareas, selects, search fields (6px–9px) */
-  --radius-badge: 4px;         /* Small tags, indicators, pills */
-  --radius-card-sm: 10px;      /* Smaller cards, menu item rows, small panels (8px–12px) */
-  --radius-card: 12px;         /* Standard content cards, food cards, sidebars (10px–12px) */
-  --radius-img: 12px;          /* Food photos, thumbnails, gallery frames, hero wrappers (10px–14px) */
-  --radius-container: 14px;    /* Larger containers, checkout panels, banner bars (12px–16px) */
-  --radius-modal: 16px;        /* Drawers, dialogs, overlays (16px) */
+  /* Natural, Subdued Restaurant Architectural Radii */
+  --radius-btn: 4px;           /* Crisp, traditional button corners */
+  --radius-input: 4px;         /* Practical, grounded inputs */
+  --radius-badge: 3px;         /* Subtle, compact labels */
+  --radius-card-sm: 6px;       /* Restaurant menu rows, simple food entries */
+  --radius-card: 6px;          /* Clean content frames */
+  --radius-img: 6px;           /* Natural food photography framing */
+  --radius-container: 8px;     /* Subtle containment */
+  --radius-modal: 8px;         /* Grounded dialog */
 
   /* Legacy variable mappings to maintain system-wide consistency */
-  --radius-xs: var(--radius-btn);         /* 7px */
-  --radius-sm: var(--radius-card-sm);     /* 10px */
-  --radius-md: var(--radius-img);         /* 12px */
-  --radius-lg: var(--radius-container);   /* 14px */
+  --radius-xs: var(--radius-btn);         /* 4px */
+  --radius-sm: var(--radius-card-sm);     /* 6px */
+  --radius-md: var(--radius-img);         /* 6px */
+  --radius-lg: var(--radius-container);   /* 8px */
 
-  /* Restrained Shadows (Natural Light, No Heavy Glows) */
-  --shadow-card: 0 1px 3px rgba(41, 45, 41, 0.05);
-  --shadow-hover: 0 4px 12px rgba(41, 45, 41, 0.08);
-  --shadow-drawer: -6px 0 28px rgba(21, 61, 50, 0.18);
+  /* Subtle, Natural Shadows — No Synthetic Glows or Floats */
+  --shadow-card: 0 1px 2px rgba(21, 61, 50, 0.04);
+  --shadow-hover: 0 2px 8px rgba(21, 61, 50, 0.07);
+  --shadow-drawer: -4px 0 20px rgba(21, 61, 50, 0.12);
 
   /* Layout Metrics */
   --header-height: 74px;
@@ -1228,37 +1228,37 @@ input, select, textarea {
 .menu-items-table {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 18px 44px;
+  gap: 16px 36px;
 }
 
-/* Individual Row Item */
+/* Individual Row Item - Clean Authentic Restaurant Bill-of-Fare Style */
 .menu-item-row,
 .menu-row-item {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  padding: 12px;
+  padding: 14px 16px;
   background-color: #FFFFFF;
-  border: 1px solid var(--color-border-hairline);
+  border: 1px solid #E6DEC8;
   border-radius: var(--radius-card-sm);
-  transition: border-color var(--transition-clean), box-shadow var(--transition-clean);
+  transition: border-color var(--transition-clean), background-color var(--transition-clean);
 }
 
 .menu-item-row:hover,
 .menu-row-item:hover {
-  border-color: var(--color-border-medium);
-  box-shadow: var(--shadow-card);
+  border-color: var(--color-brand-primary);
+  background-color: #FCFBF7;
 }
 
 .menu-item-thumb,
 .menu-row-thumb {
-  width: 70px;
-  height: 70px;
+  width: 78px;
+  height: 78px;
   border-radius: var(--radius-img);
   overflow: hidden;
   flex-shrink: 0;
-  border: 1px solid var(--color-border-hairline);
+  border: 1px solid #E6DEC8;
   background-color: var(--color-bg-subtle);
 }
 
@@ -1268,12 +1268,11 @@ input, select, textarea {
   height: 100%;
   object-fit: cover;
   border-radius: var(--radius-img);
-  transition: transform var(--transition-clean);
 }
 
 .menu-item-row:hover .menu-item-thumb img,
 .menu-row-item:hover .menu-row-thumb img {
-  transform: scale(1.05);
+  transform: none;
 }
 
 .menu-item-info,
@@ -1424,7 +1423,7 @@ input, select, textarea {
   overflow: hidden;
   border: 1px solid var(--color-border-hairline);
   background-color: var(--color-brand-primary-dark);
-  box-shadow: 0 14px 36px rgba(14, 42, 34, 0.12);
+  box-shadow: var(--shadow-card);
 }
 
 .kitchen-slide-img {
@@ -1557,47 +1556,172 @@ input, select, textarea {
   text-decoration: underline;
 }
 
-.btn-directions-link {
+.practical-actions-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.btn-directions-link,
+.btn-directions-hero {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  font-size: 0.88rem;
+  font-size: 0.9rem;
   font-weight: 700;
-  color: var(--color-brand-primary);
-  background-color: var(--color-brand-primary-soft);
-  border: 1px solid rgba(20, 56, 38, 0.25);
-  padding: 10px 20px;
-  border-radius: var(--radius-xs);
+  color: #FFFFFF;
+  background-color: var(--color-brand-accent);
+  border: 1px solid transparent;
+  padding: 12px 22px;
+  border-radius: var(--radius-btn);
   text-decoration: none;
   width: fit-content;
-  transition: all var(--transition-clean);
+  transition: background-color var(--transition-clean), border-color var(--transition-clean);
 }
 
-.btn-directions-link:hover {
+.btn-directions-link:hover,
+.btn-directions-hero:hover {
+  background-color: #9e4624;
+  color: #FFFFFF;
+}
+
+.btn-call-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--color-brand-primary);
+  background-color: transparent;
+  border: 1px solid var(--color-brand-primary);
+  padding: 11px 20px;
+  border-radius: var(--radius-xs, 8px);
+  text-decoration: none;
+  transition: all var(--transition-clean, 0.2s ease);
+}
+
+.btn-call-link:hover {
   background-color: var(--color-brand-primary);
   color: #FFFFFF;
 }
 
-.location-map-frame {
-  border-radius: var(--radius-img);
+.location-map-frame,
+.map-visual-wrapper {
+  position: relative;
+  border-radius: var(--radius-container, 14px);
   overflow: hidden;
   border: 1px solid var(--color-border-hairline);
   background-color: var(--color-bg-subtle);
-  height: 440px;
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--shadow-card);
 }
 
-.location-map-frame iframe {
+.map-location-badge-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 18px;
+  background-color: var(--color-brand-primary);
+  color: #FFFFFF;
+  border-bottom: 1px solid rgba(213, 183, 121, 0.2);
+}
+
+.map-pin-badge-icon {
+  font-size: 1.25rem;
+  line-height: 1;
+}
+
+.map-badge-name {
+  display: block;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #FFFFFF;
+  line-height: 1.2;
+}
+
+.map-badge-addr {
+  display: block;
+  font-size: 0.78rem;
+  color: var(--color-brand-brass);
+  line-height: 1.3;
+}
+
+.location-map-frame iframe,
+.map-embed-frame {
   width: 100%;
-  height: 100%;
+  height: 380px;
   border: 0;
   display: block;
-  border-radius: var(--radius-img);
+  background-color: #e5e3df;
+}
+
+.map-footer-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 18px;
+  background-color: var(--color-bg-surface);
+  border-top: 1px solid var(--color-border-hairline);
+}
+
+.map-footer-info {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.map-footer-pin-icon {
+  font-size: 1rem;
+  line-height: 1;
+  flex-shrink: 0;
 }
 
 .map-footer-text {
   font-size: 0.82rem;
   font-weight: 600;
   color: var(--color-brand-primary);
+  line-height: 1.35;
+  white-space: normal;
+}
+
+.map-get-directions-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  background-color: var(--color-brand-accent);
+  color: #FFFFFF !important;
+  font-size: 0.8rem;
+  font-weight: 700;
+  border-radius: var(--radius-xs, 6px);
+  text-decoration: none;
+  flex-shrink: 0;
+  transition: all var(--transition-clean, 0.2s ease);
+}
+
+.map-get-directions-btn:hover {
+  background-color: #9e4624;
+  transform: translateY(-1px);
+}
+
+@media (max-width: 768px) {
+  .location-map-frame iframe,
+  .map-embed-frame {
+    height: 300px;
+  }
+  .map-footer-card {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .map-get-directions-btn {
+    width: 100%;
+    justify-content: center;
+  }
 }
 
 /* --------------------------------------------------------------------------
@@ -2799,6 +2923,150 @@ body.modal-open {
   box-shadow: 0 0 0 2px rgba(20, 56, 38, 0.08);
 }
 
+/* Free Delivery Progress Card & Badges */
+.free-delivery-progress-card {
+  background: var(--color-bg-base);
+  border: 1px solid var(--color-border-hairline);
+  border-radius: var(--radius-card-sm, 10px);
+  padding: 12px 14px;
+  margin-bottom: 14px;
+  transition: all 0.3s ease;
+}
+
+.free-delivery-progress-card.unlocked {
+  background: rgba(37, 211, 102, 0.08);
+  border-color: rgba(37, 211, 102, 0.4);
+}
+
+.free-delivery-text-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.free-delivery-icon {
+  font-size: 1.15rem;
+  line-height: 1;
+}
+
+.free-delivery-message {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--color-brand-primary);
+  line-height: 1.35;
+}
+
+.free-delivery-progress-card.unlocked .free-delivery-message {
+  color: #12793b;
+}
+
+.free-delivery-progress-bar-wrap {
+  width: 100%;
+  height: 6px;
+  background-color: rgba(0, 0, 0, 0.08);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.free-delivery-progress-bar {
+  height: 100%;
+  background: var(--color-brand-accent);
+  border-radius: 999px;
+  transition: width 0.35s ease, background-color 0.35s ease;
+}
+
+.free-delivery-progress-card.unlocked .free-delivery-progress-bar {
+  background: #25D366;
+}
+
+.delivery-free-badge {
+  display: inline-block;
+  background-color: #25D366;
+  color: #FFFFFF;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 6px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.delivery-charge-val {
+  font-weight: 700;
+  color: var(--color-brand-primary);
+}
+
+/* Delivery Information Policy Banner on Menu & Home pages */
+.menu-delivery-policy-banner {
+  background-color: var(--color-bg-base);
+  border-bottom: 1px solid var(--color-border-hairline);
+  padding: 12px 0;
+  margin-bottom: 24px;
+}
+
+.menu-delivery-banner-inner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  background: var(--color-brand-primary);
+  color: #FFFFFF;
+  padding: 10px 20px;
+  border-radius: var(--radius-sm, 8px);
+  border: 1px solid rgba(213, 183, 121, 0.3);
+  box-shadow: 0 2px 8px rgba(21, 61, 50, 0.12);
+}
+
+.menu-delivery-icon-box {
+  font-size: 1.3rem;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.menu-delivery-text {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px 16px;
+  font-size: 0.9rem;
+  line-height: 1.4;
+  text-align: center;
+}
+
+.menu-delivery-highlight strong {
+  color: #FFFFFF;
+  font-weight: 700;
+}
+
+.menu-delivery-highlight.free-tag {
+  color: #D5B779;
+}
+
+.menu-delivery-highlight.free-tag strong {
+  color: #25D366;
+  background: rgba(255, 255, 255, 0.12);
+  padding: 2px 7px;
+  border-radius: 4px;
+}
+
+@media (max-width: 600px) {
+  .menu-delivery-policy-banner {
+    padding: 8px 0;
+    margin-bottom: 16px;
+  }
+  .menu-delivery-banner-inner {
+    padding: 8px 14px;
+    gap: 8px;
+  }
+  .menu-delivery-text {
+    font-size: 0.8rem;
+    gap: 4px 8px;
+    flex-direction: column;
+  }
+}
+
 /* Pricing Breakdown */
 .cart-summary-divider {
   border: 0;
@@ -2837,7 +3105,7 @@ body.modal-open {
   background-color: #25D366;
   color: #FFFFFF;
   border: none;
-  border-radius: var(--radius-xs);
+  border-radius: var(--radius-btn);
   font-size: 1rem;
   font-weight: 700;
   display: flex;
@@ -2845,18 +3113,11 @@ body.modal-open {
   justify-content: center;
   gap: 10px;
   cursor: pointer;
-  transition: all var(--transition-clean);
-  box-shadow: 0 4px 14px rgba(37, 211, 102, 0.28);
+  transition: background-color var(--transition-clean);
 }
 
 .btn-cart-whatsapp-order:hover {
   background-color: #1EBE5D;
-  box-shadow: 0 6px 18px rgba(37, 211, 102, 0.38);
-  transform: translateY(-1px);
-}
-
-.btn-cart-whatsapp-order:active {
-  transform: translateY(0);
 }
 
 .cart-trust-badges {
@@ -3081,7 +3342,7 @@ body.modal-open {
   background-color: var(--color-brand-accent);
   color: #FFFFFF;
   border: none;
-  border-radius: var(--radius-xs);
+  border-radius: var(--radius-btn);
   font-size: 1.05rem;
   font-weight: 700;
   display: flex;
@@ -3089,18 +3350,11 @@ body.modal-open {
   justify-content: center;
   gap: 10px;
   cursor: pointer;
-  transition: all var(--transition-clean);
-  box-shadow: 0 4px 14px rgba(185, 91, 53, 0.22);
+  transition: background-color var(--transition-clean);
 }
 
 .btn-proceed-checkout:hover {
   background-color: var(--color-brand-accent-hover);
-  box-shadow: 0 6px 18px rgba(185, 91, 53, 0.32);
-  transform: translateY(-1px);
-}
-
-.btn-proceed-checkout:active {
-  transform: translateY(0);
 }
 
 .link-continue-shopping {

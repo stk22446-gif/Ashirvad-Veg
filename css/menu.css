@@ -169,11 +169,11 @@
   font-weight: 600;
 }
 
-/* Menu Items List Layout (Restaurant style) */
+/* Menu Items List Layout (Authentic Restaurant Bill-of-Fare Style) */
 .menu-items-table {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 18px 44px;
+  gap: 16px 36px;
 }
 
 .menu-row-item {
@@ -181,25 +181,25 @@
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  padding: 12px 14px;
+  padding: 14px 16px;
   background-color: #FFFFFF;
-  border: 1px solid var(--color-border-hairline);
+  border: 1px solid #E6DEC8;
   border-radius: var(--radius-card-sm);
-  transition: border-color var(--transition-clean), box-shadow var(--transition-clean);
+  transition: border-color var(--transition-clean), background-color var(--transition-clean);
 }
 
 .menu-row-item:hover {
-  border-color: var(--color-border-medium);
-  box-shadow: var(--shadow-card);
+  border-color: var(--color-brand-primary);
+  background-color: #FCFBF7;
 }
 
 .menu-row-thumb {
-  width: 72px;
-  height: 72px;
+  width: 78px;
+  height: 78px;
   border-radius: var(--radius-img);
   overflow: hidden;
   flex-shrink: 0;
-  border: 1px solid var(--color-border-hairline);
+  border: 1px solid #E6DEC8;
   background-color: var(--color-bg-subtle);
 }
 
@@ -209,11 +209,10 @@
   object-fit: cover;
   display: block;
   border-radius: var(--radius-img);
-  transition: transform var(--transition-clean);
 }
 
 .menu-row-item:hover .menu-row-thumb img {
-  transform: scale(1.05);
+  transform: none;
 }
 
 .menu-row-left {

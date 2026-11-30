@@ -9,14 +9,101 @@ class CartManager {
   constructor() {
     this.items = this.loadCart();
     this.currentStep = 1;
+    this.orderType = this.loadOrderType();
     this.initListeners();
     this.updateCartBadge();
+  }
+
+  loadOrderType() {
+    try {
+      const stored = localStorage.getItem("ashirvad_veg_ordertype");
+      return stored && ["delivery", "takeaway", "dinein"].includes(stored) ? stored : "delivery";
+    } catch (e) {
+      return "delivery";
+    }
+  }
+
+  setOrderType(type) {
+    if (["delivery", "takeaway", "dinein"].includes(type)) {
+      this.orderType = type;
+      try {
+        localStorage.setItem("ashirvad_veg_ordertype", type);
+      } catch (e) { }
+    }
+  }
+
+  getOrderType() {
+    const checked = document.querySelector('input[name="orderTypeChoice"]:checked');
+    if (checked && ["delivery", "takeaway", "dinein"].includes(checked.value)) {
+      return checked.value;
+    }
+    const selectEl = document.getElementById("cartPageOrderTypeSelect");
+    if (selectEl && ["delivery", "takeaway", "dinein"].includes(selectEl.value)) {
+      return selectEl.value;
+    }
+    return this.orderType || "delivery";
+  }
+
+  getDeliveryFee(type = null) {
+    const orderType = type || this.getOrderType();
+    if (this.items.length === 0) return 0;
+    if (orderType !== "delivery") return 0;
+
+    const subtotal = this.getSubtotal();
+    // Delivery policy: <= 1000 is flat ₹25; > 1000 is FREE (₹0)
+    return subtotal > 1000 ? 0 : 25;
+  }
+
+  getGrandTotal(type = null) {
+    const subtotal = this.getSubtotal();
+    if (subtotal === 0) return 0;
+    return subtotal + this.getDeliveryFee(type);
+  }
+
+  getFreeDeliveryProgress() {
+    const subtotal = this.getSubtotal();
+    if (subtotal > 1000) {
+      return {
+        unlocked: true,
+        diff: 0,
+        percent: 100,
+        message: "Congratulations! You have unlocked FREE delivery."
+      };
+    } else if (subtotal === 1000) {
+      return {
+        unlocked: false,
+        diff: 1,
+        percent: 99,
+        message: "Add items worth more than ₹1,000 to get FREE delivery."
+      };
+    } else {
+      const diff = 1000 - subtotal;
+      const percent = Math.min(Math.round((subtotal / 1000) * 100), 99);
+      return {
+        unlocked: false,
+        diff: diff,
+        percent: Math.max(percent, 0),
+        message: `Add ₹${diff} more to get FREE delivery.`
+      };
+    }
   }
 
   loadCart() {
     try {
       const data = localStorage.getItem(CART_STORAGE_KEY);
-      return data ? JSON.parse(data) : [];
+      const items = data ? JSON.parse(data) : [];
+      // Always sync item name and price with latest menu data if available
+      if (Array.isArray(items) && typeof getItemById === "function") {
+        items.forEach(it => {
+          const fresh = getItemById(it.id);
+          if (fresh) {
+            it.name = fresh.name;
+            it.price = fresh.price;
+            it.category = fresh.category;
+          }
+        });
+      }
+      return items;
     } catch (e) {
       console.error("Failed to load cart from localStorage", e);
       return [];
@@ -268,6 +355,8 @@ class CartManager {
   }
 
   handleOrderTypeChange(type) {
+    this.setOrderType(type);
+
     const hiddenSelect = document.getElementById("cartPageOrderTypeSelect");
     if (hiddenSelect) hiddenSelect.value = type;
 
@@ -289,9 +378,9 @@ class CartManager {
     const generalNotes = document.getElementById("cartPageSpecialNotes");
 
     const activeNoteVal = (dineinNotes && dineinNotes.value) ||
-                          (deliveryNotes && deliveryNotes.value) ||
-                          (takeawayNotes && takeawayNotes.value) ||
-                          (generalNotes && generalNotes.value) || "";
+      (deliveryNotes && deliveryNotes.value) ||
+      (takeawayNotes && takeawayNotes.value) ||
+      (generalNotes && generalNotes.value) || "";
 
     if (activeNoteVal) {
       if (dineinNotes && !dineinNotes.value) dineinNotes.value = activeNoteVal;
@@ -331,15 +420,83 @@ class CartManager {
     const noteEl = document.getElementById("checkoutPackagingNote");
     if (noteEl) {
       if (type === "dinein") {
-        noteEl.textContent = "Dine-in (No parcel fee)";
+        noteEl.textContent = "Dine-in (No delivery charge)";
       } else if (type === "delivery") {
-        noteEl.textContent = "Packaging & delivery as per policy";
+        noteEl.textContent = "Flat ₹25 • FREE above ₹1,000";
       } else {
-        noteEl.textContent = "Standard parcel packing";
+        noteEl.textContent = "Takeaway (No delivery charge)";
       }
     }
 
     this.updateFulfillmentSummary(type);
+    this.updateDeliverySummaryUI(type);
+  }
+
+  updateDeliverySummaryUI(orderType = null) {
+    const type = orderType || this.getOrderType();
+    const subtotal = this.getSubtotal();
+    const fee = this.getDeliveryFee(type);
+    const grandTotal = this.getGrandTotal(type);
+    const progress = this.getFreeDeliveryProgress();
+
+    // 1. Delivery Charge Display
+    const cartDelEl = document.getElementById("cartPageDeliveryCharge");
+    const checkoutDelEl = document.getElementById("checkoutDeliveryCharge");
+
+    const renderFeeBadge = (targetEl) => {
+      if (!targetEl) return;
+      if (type !== "delivery") {
+        targetEl.innerHTML = `<span class="delivery-free-badge">FREE</span>`;
+      } else if (fee === 0) {
+        targetEl.innerHTML = `<span class="delivery-free-badge">FREE</span>`;
+      } else {
+        targetEl.innerHTML = `₹${fee}`;
+      }
+    };
+
+    renderFeeBadge(cartDelEl);
+    renderFeeBadge(checkoutDelEl);
+
+    // 2. Subtotal & Grand Total Display
+    const cartSubtotalEl = document.getElementById("cartPageSubtotal");
+    const checkoutSubtotalEl = document.getElementById("checkoutSubtotal");
+    const cartTotalEl = document.getElementById("cartPageTotal");
+    const checkoutTotalEl = document.getElementById("checkoutTotal");
+
+    if (cartSubtotalEl) cartSubtotalEl.textContent = `₹${subtotal}`;
+    if (checkoutSubtotalEl) checkoutSubtotalEl.textContent = `₹${subtotal}`;
+    if (cartTotalEl) cartTotalEl.textContent = `₹${grandTotal}`;
+    if (checkoutTotalEl) checkoutTotalEl.textContent = `₹${grandTotal}`;
+
+    // 3. Free Delivery Progress Card (Cart Step 1 & Checkout Step 2)
+    const updateProgressCard = (cardId, iconId, msgId, barId) => {
+      const card = document.getElementById(cardId);
+      const icon = document.getElementById(iconId);
+      const msg = document.getElementById(msgId);
+      const bar = document.getElementById(barId);
+
+      if (!card) return;
+
+      if (this.items.length === 0) {
+        card.style.display = "none";
+        return;
+      }
+      card.style.display = "block";
+
+      if (progress.unlocked) {
+        card.classList.add("unlocked");
+        if (icon) icon.textContent = "🎉";
+      } else {
+        card.classList.remove("unlocked");
+        if (icon) icon.textContent = "🛵";
+      }
+
+      if (msg) msg.textContent = progress.message;
+      if (bar) bar.style.width = `${progress.percent}%`;
+    };
+
+    updateProgressCard("cartFreeDeliveryCard", "cartFreeDeliveryIcon", "cartFreeDeliveryMessage", "cartFreeDeliveryProgressBar");
+    updateProgressCard("checkoutFreeDeliveryCard", "checkoutFreeDeliveryIcon", "checkoutFreeDeliveryMessage", "checkoutFreeDeliveryProgressBar");
   }
 
   updateFulfillmentSummary(type) {
@@ -414,12 +571,17 @@ class CartManager {
 
   renderCheckoutMiniItems() {
     const container = document.getElementById("checkoutMiniItemsList");
+    const subtotal = this.getSubtotal();
+    const type = this.getOrderType();
+    const grandTotal = this.getGrandTotal(type);
+
     const subtotalEl = document.getElementById("checkoutSubtotal");
     const totalEl = document.getElementById("checkoutTotal");
 
-    const subtotal = this.getSubtotal();
     if (subtotalEl) subtotalEl.textContent = `₹${subtotal}`;
-    if (totalEl) totalEl.textContent = `₹${subtotal}`;
+    if (totalEl) totalEl.textContent = `₹${grandTotal}`;
+
+    this.updateDeliverySummaryUI(type);
 
     if (!container) return;
 
@@ -494,9 +656,14 @@ class CartManager {
     }
 
     // Step 1 values
+    const orderType = this.getOrderType();
+    const grandTotal = this.getGrandTotal(orderType);
+
     if (pageItemCount) pageItemCount.textContent = `${totalCount} ${totalCount === 1 ? 'item' : 'items'}`;
     if (pageSubtotal) pageSubtotal.textContent = `₹${subtotal}`;
-    if (pageTotal) pageTotal.textContent = `₹${subtotal}`;
+    if (pageTotal) pageTotal.textContent = `₹${grandTotal}`;
+
+    this.updateDeliverySummaryUI(orderType);
 
     // Step 2 mini values
     this.renderCheckoutMiniItems();
@@ -610,6 +777,11 @@ class CartManager {
       this.updateCartBadge();
       this.renderCartUI();
       this.renderCartPageUI();
+
+      // Initialize selected fulfillment mode
+      if (document.getElementById("cartStepReview") || document.getElementById("cartStepCheckout")) {
+        this.handleOrderTypeChange(this.orderType || "delivery");
+      }
 
       // Check initial hash on cart page
       if (window.location.hash === "#checkout" && this.items.length > 0) {

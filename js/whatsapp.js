@@ -122,15 +122,23 @@ class WhatsAppOrderSystem {
     });
 
     msg += `--------------------------------------\n`;
-    msg += `*Estimated Subtotal:* ₹${subtotal}\n`;
+    msg += `*Item Subtotal:* ₹${subtotal}\n`;
 
-    if (orderType === "takeaway") {
-      msg += `*Parcel/Packaging:* As per restaurant policy (to be confirmed)\n`;
-    } else if (orderType === "delivery") {
-      msg += `*Packaging / Delivery Charges:* As per restaurant policy (to be confirmed on WhatsApp)\n`;
+    if (orderType === "delivery") {
+      const deliveryFee = typeof orderDetails.deliveryFee === "number" ? orderDetails.deliveryFee : (subtotal > 1000 ? 0 : 25);
+      if (deliveryFee === 0) {
+        msg += `*Delivery Charge:* FREE (Order above ₹1,000)\n`;
+      } else {
+        msg += `*Delivery Charge:* ₹${deliveryFee}\n`;
+      }
+    } else if (orderType === "takeaway") {
+      msg += `*Delivery Charge:* FREE (Takeaway / Pickup)\n`;
+    } else if (orderType === "dinein") {
+      msg += `*Delivery Charge:* FREE (Dine-in Pre-order)\n`;
     }
 
-    msg += `*Estimated Total:* ₹${subtotal}\n`;
+    const grandTotal = typeof orderDetails.grandTotal === "number" ? orderDetails.grandTotal : (subtotal + (orderType === "delivery" ? (subtotal > 1000 ? 0 : 25) : 0));
+    msg += `*Grand Total:* ₹${grandTotal}\n`;
 
     if (specialNotes && specialNotes.trim().length > 0) {
       msg += `--------------------------------------\n`;
@@ -178,13 +186,17 @@ class WhatsAppOrderSystem {
     }
 
     // Determine selected orderType
-    let orderType = "takeaway";
-    const checkedRadio = document.querySelector('input[name="orderTypeChoice"]:checked');
-    if (checkedRadio) {
-      orderType = checkedRadio.value;
+    let orderType = "delivery";
+    if (window.cartApp && typeof window.cartApp.getOrderType === "function") {
+      orderType = window.cartApp.getOrderType();
     } else {
-      const selectEl = document.getElementById("cartPageOrderTypeSelect") || document.getElementById("orderTypeSelect");
-      if (selectEl) orderType = selectEl.value;
+      const checkedRadio = document.querySelector('input[name="orderTypeChoice"]:checked');
+      if (checkedRadio) {
+        orderType = checkedRadio.value;
+      } else {
+        const selectEl = document.getElementById("cartPageOrderTypeSelect") || document.getElementById("orderTypeSelect");
+        if (selectEl) orderType = selectEl.value;
+      }
     }
 
     // Customer Name & Phone
@@ -213,9 +225,15 @@ class WhatsAppOrderSystem {
       return;
     }
 
+    const subtotal = window.cartApp.getSubtotal();
+    const deliveryFee = window.cartApp && typeof window.cartApp.getDeliveryFee === "function" ? window.cartApp.getDeliveryFee(orderType) : (orderType === "delivery" ? (subtotal > 1000 ? 0 : 25) : 0);
+    const grandTotal = window.cartApp && typeof window.cartApp.getGrandTotal === "function" ? window.cartApp.getGrandTotal(orderType) : (subtotal + deliveryFee);
+
     let orderDetails = {
       items: window.cartApp.items,
-      subtotal: window.cartApp.getSubtotal(),
+      subtotal: subtotal,
+      deliveryFee: deliveryFee,
+      grandTotal: grandTotal,
       orderType: orderType,
       customerName: customerName,
       customerPhone: customerPhone,
